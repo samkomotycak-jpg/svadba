@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naša svadba</title>
+<meta name="claude:search" content="Svadobná stránka s menami snúbencov, dátumom, živým odpočtom do svadby, miestom obradu a hostiny a programom dňa. Svetlé béžové pozadie s ilustráciou dvoch prsteňov a vetvičiek. Podobá sa na svadobný web alebo online pozvánku.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Parisienne&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f1e8,#1d1914);
+--hero1:light-dark(#fbf7f0,#2a241d);
+--hero2:light-dark(#eadcc7,#211c16);
+--band:light-dark(#eee3d3,#26201a);
+--card:light-dark(#fffcf6,#2e2720);
+--ink:light-dark(#3f3428,#f1e7da);
+--head:light-dark(#6b5640,#ecdcc6);
+--soft:light-dark(#7a6a58,#bcae9c);
+--gold:light-dark(#a07a3a,#d4ad6a);
+--line:light-dark(rgba(160,122,58,.35),rgba(212,173,106,.4))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1140px;margin:0 auto}
+h1,h2,h3{font-family:Italiana,Georgia,serif;font-weight:400;line-height:1.05;margin:0;color:var(--head)}
+h2{font-size:clamp(32px,5vw,48px);margin-bottom:28px}
+a{color:inherit}
+
+nav{position:sticky;top:0;z-index:5;background:var(--hero1);border-bottom:1px solid var(--line);color:var(--ink);display:flex;gap:4px 22px;flex-wrap:wrap;justify-content:center;padding:12px 16px;font-size:15px}
+nav a{text-decoration:none;padding:8px 4px;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--gold);outline:none}
+
+header{background:radial-gradient(120% 90% at 50% 0%,var(--hero1),var(--hero2));color:var(--ink);text-align:center}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;text-align:start}
+.hero svg{width:100%;height:auto;max-height:440px}
+.names{font-family:Parisienne,cursive;font-size:clamp(52px,9vw,96px);line-height:1;margin:6px 0 10px;color:var(--head)}
+.amp{color:var(--gold);font-size:.7em;margin:0 .12em}
+.date{font-family:Italiana,serif;font-size:clamp(24px,3.4vw,34px);letter-spacing:.02em}
+.place{color:var(--soft);margin-top:2px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:30px;max-width:460px}
+.cd div{border:1px solid var(--line);border-radius:14px;padding:14px 4px 10px;text-align:center;background:var(--card)}
+.cd b{display:block;font-family:Italiana,serif;font-weight:400;font-size:clamp(34px,5.5vw,52px);line-height:1;color:var(--head);font-variant-numeric:tabular-nums}
+.cd span{font-size:14px;color:var(--soft)}
+.done{font-family:Parisienne,cursive;font-size:38px;color:var(--gold);margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--head);color:var(--bg);text-decoration:none;font-weight:500;margin-top:26px}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+.card h3{font-size:30px;margin-bottom:6px}
+.when{color:var(--gold);font-weight:500;font-size:18px}
+.card p{margin:8px 0;color:var(--soft)}
+.card a.map{display:inline-flex;align-items:center;min-height:44px;font-weight:500;color:var(--ink)}
+
+.prog{background:var(--band)}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:0}
+.steps li{padding:18px 18px 18px 0;border-top:2px solid var(--line);position:relative}
+.steps li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.steps time{display:block;font-family:Italiana,serif;font-size:32px;color:var(--head);margin-top:6px}
+.steps span{color:var(--soft)}
+
+.info p{max-width:66ch;color:var(--soft)}
+footer{background:var(--band);color:var(--ink);text-align:center;padding:36px 16px}
+footer .names{font-size:44px;margin:0}
+.note{font-size:13px;opacity:.8;margin-top:10px}
+@media(max-width:700px){.hero{grid-template-columns:1fr;text-align:center}.hero svg{max-height:220px;order:-1}.cd{margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.leaf{animation:none!important}}
+.leaf{transform-origin:center;animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(3deg)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#domov">Domov</a>
+  <a href="#kde">Kedy a kde</a>
+  <a href="#program">Program</a>
+  <a href="#info">Pre hostí</a>
+</nav>
+
+<header class="band" id="domov">
+  <div class="in hero">
+    <div>
+      <div class="date">Berieme sa</div>
+      <div class="names"><span id="n1">Elli</span><span class="amp">&amp;</span><span id="n2">Samuel</span></div>
+      <div class="date" id="dateText">sobota 6. marca 2027</div>
+      <div class="place" id="placeText">Bratislava</div>
+      <div class="cd" id="cd" aria-live="polite">
+        <div><b id="d">0</b><span>dní</span></div>
+        <div><b id="h">0</b><span>hodín</span></div>
+        <div><b id="m">0</b><span>minút</span></div>
+        <div><b id="s">0</b><span>sekúnd</span></div>
+      </div>
+      <a class="btn" href="#kde">Kde a kedy</a>
+    </div>
+    <svg viewBox="0 0 400 360" role="img" aria-label="Dva prepletené svadobné prstene s vetvičkami">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#b9812c"/></linearGradient>
+        <linearGradient id="g2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f1ea"/><stop offset="1" stop-color="#b8aea6"/></linearGradient>
+      </defs>
+      <ellipse cx="200" cy="320" rx="150" ry="16" fill="#6b5640" opacity=".12"/>
+      <g class="leaf" fill="#8fae8b">
+        <path d="M60 300 C90 220 120 170 190 120" stroke="#6f8f6c" stroke-width="4" fill="none"/>
+        <ellipse cx="88" cy="250" rx="22" ry="9" transform="rotate(-50 88 250)"/>
+        <ellipse cx="112" cy="206" rx="22" ry="9" transform="rotate(-40 112 206)"/>
+        <ellipse cx="140" cy="170" rx="20" ry="8" transform="rotate(-30 140 170)"/>
+        <ellipse cx="72" cy="236" rx="18" ry="8" transform="rotate(30 72 236)" fill="#a9c4a4"/>
+        <ellipse cx="100" cy="192" rx="18" ry="8" transform="rotate(20 100 192)" fill="#a9c4a4"/>
+      </g>
+      <g class="leaf" fill="#8fae8b" style="animation-delay:-3s">
+        <path d="M345 290 C320 230 290 190 230 160" stroke="#6f8f6c" stroke-width="4" fill="none"/>
+        <ellipse cx="322" cy="242" rx="20" ry="8" transform="rotate(55 322 242)"/>
+        <ellipse cx="298" cy="206" rx="20" ry="8" transform="rotate(40 298 206)"/>
+        <ellipse cx="336" cy="226" rx="16" ry="7" transform="rotate(-20 336 226)" fill="#a9c4a4"/>
+      </g>
+      <circle cx="160" cy="210" r="78" fill="none" stroke="url(#g1)" stroke-width="18"/>
+      <circle cx="160" cy="210" r="69" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+      <circle cx="245" cy="200" r="72" fill="none" stroke="url(#g2)" stroke-width="15"/>
+      <path d="M197 142 A78 78 0 0 1 231 189" fill="none" stroke="url(#g1)" stroke-width="18"/>
+      <path d="M245 128 l12 -22 l-12 -16 l-12 16 z" fill="#fff" opacity=".95"/>
+      <path d="M245 128 l12 -22 h-24 z" fill="#d9e7f5"/>
+      <g fill="#e6cfae"><circle cx="190" cy="118" r="9"/><circle cx="178" cy="110" r="7"/><circle cx="200" cy="106" r="6"/></g>
+      <g fill="#fff"><circle cx="232" cy="158" r="6"/><circle cx="222" cy="152" r="5"/></g>
+    </svg>
+  </div>
+</header>
+
+<section class="band" id="kde">
+  <div class="in">
+    <h2>Kedy a kde</h2>
+    <div class="cards" id="places"></div>
+  </div>
+</section>
+
+<section class="band prog" id="program">
+  <div class="in">
+    <h2>Program dňa</h2>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="band info" id="info">
+  <div class="in">
+    <h2>Pre hostí</h2>
+    <div class="cards">
+      <div class="card"><h3>Potvrdenie účasti</h3><p>Prosíme, dajte nám vedieť do 1. februára 2027, či prídete.</p></div>
+      <div class="card"><h3>Oblečenie</h3><p>Slávnostné. Marec býva chladný, tak si pribaľte aj teplejší kabát.</p></div>
+      <div class="card"><h3>Parkovanie</h3><p>Pri reštaurácii je bezplatné parkovisko pre hostí.</p></div>
+    </div>
+    <p class="note">Čas, miesta a program sú zatiaľ ukážkové a nahradíme ich vašimi údajmi.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="names" id="fn">Elli &amp; Samuel</div>
+  <div id="fd">6. 3. 2027</div>
+</footer>
+
+<script>
+{
+  // ===== Údaje svadby: tu sa menia =====
+  const W = {
+    n1: "Elli",
+    n2: "Samuel",
+    // dátum a čas obradu (miestny čas na Slovensku: zimný čas +01:00, letný +02:00)
+    start: "2027-03-06T14:00:00+01:00",
+    city: "Bratislava",
+    places: [
+      { t: "Obrad", when: "14:00", name: "Kostol sv. Martina", addr: "Rudnayovo námestie 1, Bratislava", q: "Dóm svätého Martina Bratislava" },
+      { t: "Hostina", when: "od 16:00", name: "Reštaurácia Vinica", addr: "Vinohradnícka 10, Bratislava", q: "Bratislava vinárstvo" }
+    ],
+    steps: [
+      ["13:30", "Príchod hostí"],
+      ["14:00", "Svadobný obrad"],
+      ["15:00", "Gratulácie a fotky"],
+      ["16:00", "Svadobný obed"],
+      ["20:00", "Krájanie torty"],
+      ["21:00", "Zábava do rána"]
+    ]
+  };
+  // =====================================
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const t0 = new Date(W.start);
+
+  $("n1").textContent = W.n1;
+  $("n2").textContent = W.n2;
+  $("fn").textContent = W.n1 + " & " + W.n2;
+  $("placeText").textContent = W.city;
+  const df = new Intl.DateTimeFormat("sk-SK", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Bratislava" });
+  $("dateText").textContent = df.format(t0);
+  $("fd").textContent = new Intl.DateTimeFormat("sk-SK", { day: "numeric", month: "numeric", year: "numeric", timeZone: "Europe/Bratislava" }).format(t0);
+
+  $("places").innerHTML = W.places.map(p => `
+    <div class="card">
+      <h3>${esc(p.t)}</h3>
+      <div class="when">${esc(p.when)}</div>
+      <p><strong>${esc(p.name)}</strong><br>${esc(p.addr)}</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.q || p.addr)}" target="_blank" rel="noopener">Otvoriť mapu</a>
+    </div>`).join("");
+
+  $("steps").innerHTML = W.steps.map(([t, x]) => `<li><time>${esc(t)}</time><span>${esc(x)}</span></li>`).join("");
+
+  const pad = n => String(n).padStart(2, "0");
+  const tick = () => {
+    let ms = t0 - Date.now();
+    if (ms <= 0) {
+      $("cd").outerHTML = '<div class="done">Už sme manželia!</div>';
+      clearInterval(timer);
+      return;
+    }
+    const s = Math.floor(ms / 1000);
+    $("d").textContent = Math.floor(s / 86400);
+    $("h").textContent = pad(Math.floor(s % 86400 / 3600));
+    $("m").textContent = pad(Math.floor(s % 3600 / 60));
+    $("s").textContent = pad(s % 60);
+  };
+  const timer = setInterval(tick, 1000);
+  tick();
+}
+</script>
+</body>
+</html>
